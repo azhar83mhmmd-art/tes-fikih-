@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis PAI - Token Access</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="visual-feedback" class="visual-feedback hidden">
+        <i id="feedback-icon" class="fas"></i>
+    </div>
+    
+    <div class="background-anim"></div>
+
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-quran fa-2x"></i>
+                <h1>KUIS TES FIKIH</h1>
+            </div>
+        </header>
+
+        <div id="token-screen" class="screen active">
+            <h2>Masukan Token Akses</h2>
+            <p style="font-size: 0.9em; color: #666;">Hanya bisa digunakan 1x per HP</p>
+            
+            <div class="input-wrapper">
+                <i class="fas fa-key"></i>
+                <input type="text" id="token-input" placeholder="Tempel Token Disini" autocomplete="off">
+            </div>
+            
+            <button id="submit-token" class="btn-main" disabled>MASUK <i class="fas fa-arrow-right"></i></button>
+
+            <p class="link-text">Belum punya token? 
+                <a href="https://wa.me/6282357961890?text=Halo%20Admin%2C%20saya%20minta%20token%20akses%20kuis%20dong." target="_blank">
+                    <i class="fab fa-whatsapp"></i> Klik disini
+                </a>
+            </p>
+            
+            <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 10px;">
+                <button id="btn-owner-login" class="btn-text-small" style="color: #999;">
+                    <i class="fas fa-lock"></i> Area Owner
+                </button>
+            </div>
+        </div>
+        
+        <div id="name-screen" class="screen">
+            <h2>Siapa Nama Kamu?</h2>
+            <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input type="text" id="name-input" placeholder="Nama Panggilan" autocomplete="off">
+            </div>
+            <button id="submit-name" class="btn-main" disabled>MULAI <i class="fas fa-play"></i></button>
+        </div>
+
+        <div id="start-menu" class="screen">
+            <h3 class="welcome-text">Halo, <span id="display-username" class="highlight-text">User</span>!</h3>
+            <div class="menu-grid">
+                <button id="btn-latihan" class="btn-menu orange">
+                    <i class="fas fa-book-open fa-3x"></i>
+                    <span>Mulai Ujian</span>
+                </button>
+            </div>
+            <button onclick="userLogout()" class="btn-text" style="margin-top: 20px; color: #e74c3c;">Keluar</button>
+        </div>
+        
+        <div id="owner-login-screen" class="screen">
+            <div style="margin-bottom: 20px; color: #2c3e50;">
+                <i class="fas fa-user-shield fa-3x"></i>
+            </div>
+            <h2>Verifikasi Owner</h2>
+            <p style="font-size: 0.9em;">Masukkan kode rahasia untuk mengakses database token.</p>
+            
+            <div class="input-wrapper">
+                <i class="fas fa-fingerprint"></i>
+                <input type="password" id="owner-code-input" placeholder="Kode Rahasia..." autocomplete="off">
+            </div>
+            
+            <button id="submit-owner-code" class="btn-main" style="background: #2c3e50;">BUKA DATABASE</button>
+            <button onclick="showScreen('token-screen')" class="btn-text" style="margin-top:10px">Kembali</button>
+        </div>
+
+        <div id="owner-menu" class="screen">
+            <h2>Database Token (50)</h2>
+            <p style="font-size: 0.85em; color: green;">Klik tombol "Salin" untuk membagikan token.</p>
+            
+            <div class="token-controls">
+                <button onclick="resetAllTokens()" class="btn-small red-btn"><i class="fas fa-trash-alt"></i> Reset Baru</button>
+                <button onclick="location.reload()" class="btn-small"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+            </div>
+            
+            <div id="token-list" class="token-list-container">
+                </div>
+        </div>
+
+        <div id="quiz-area" class="screen">
+            <div class="stats-bar">
+                <div class="stat-item yellow">
+                    <i class="fas fa-star"></i> Skor: <span id="current-score">0</span>
+                </div>
+            </div>
+            <div class="question-card">
+                <span id="q-number" class="badge">Soal 1</span>
+                <p id="q-text"></p> 
+            </div>
+            <div id="answer-area" class="options-grid"></div>
+            <div id="result-message" class="toast hidden"></div>
+        </div>
+
+        <div id="game-over" class="screen">
+            <i class="fas fa-award fa-4x gold-icon"></i>
+            <h2>Ujian Selesai!</h2>
+            <div id="result-message-final" class="final-message"></div>
+            <div class="final-score">
+                <span>Total Nilai</span>
+                <h1 id="final-score">0</h1>
+            </div>
+            <button onclick="location.reload()" class="btn-main">Kembali ke Awal</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
